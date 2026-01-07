@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Resep Minuman</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .app-description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .app-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .app-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2575fc;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #1a68e8;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .recipes-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .recipes-section h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-filter input, .search-filter select {
+            flex: 1;
+        }
+
+        .recipe-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .recipe-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2575fc;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-card h3 {
+            color: #2575fc;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .recipe-card .category {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #2575fc;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .recipe-card .difficulty {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .difficulty.easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty.hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .recipe-card .ingredients {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .recipe-card .ingredients li {
+            margin-bottom: 5px;
+        }
+
+        .recipe-card .time {
+            font-weight: 600;
+            color: #666;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .time::before {
+            content: "⏱️";
+            margin-right: 5px;
+        }
+
+        .recipe-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .recipe-actions button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .recipe-actions button:hover {
+            opacity: 0.9;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .edit-btn {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state p {
+            margin-bottom: 15px;
+        }
+
+        .pillar-info {
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 4px solid #6a11cb;
+        }
+
+        .pillar-info h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+
+        .pillar-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .pillar-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .pillar-item h4 {
+            color: #2575fc;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #28a745;
+        }
+
+        .notification.error {
+            background: #dc3545;
+        }
+
+        .notification.info {
+            background: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍹 Aplikasi Resep Minuman</h1>
+            <p>Simpan dan kelola resep minuman favorit Anda dengan mudah</p>
+        </header>
+
+        <div class="app-description">
+            <p></p>
+        </div>
+
+        <div class="app-content">
+            <section class="form-section">
+                <h2>Tambah Resep Baru</h2>
+                <form id="recipeForm">
+                    <div class="form-group">
+                        <label for="name">Nama Minuman</label>
+                        <input type="text" id="name" required placeholder="Contoh: Mojito, Matcha Latte">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Kategori</label>
+                        <select id="category" required>
+                            <option value="">Pilih kategori</option>
+                            <option value="kopi">Kopi</option>
+                            <option value="teh">Teh</option>
+                            <option value="smoothie">Smoothie</option>
+                            <option value="jus">Jus</option>
+                            <option value="cocktail">Cocktail</option>
+                            <option value="mocktail">Mocktail</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="difficulty">Tingkat Kesulitan</label>
+                        <select id="difficulty" required>
+                            <option value="">Pilih tingkat kesulitan</option>
+                            <option value="easy">Mudah</option>
+                            <option value="medium">Sedang</option>
+                            <option value="hard">Sulit</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Waktu Penyajian (menit)</label>
+                        <input type="number" id="time" required min="1" placeholder="Contoh: 10">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ingredients">Bahan-bahan (pisahkan dengan koma)</label>
+                        <textarea id="ingredients" required placeholder="Contoh: Es batu, Daun mint, Air soda, Gula, Jeruk nipis"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="instructions">Cara Pembuatan</label>
+                        <textarea id="instructions" required placeholder="Tulis langkah-langkah pembuatan minuman"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitBtn">Simpan Resep</button>
+                    <button type="button" class="btn btn-secondary" id="clearBtn" style="margin-top: 10px;">Bersihkan Form</button>
+                </form>
+            </section>
+
+            <section class="recipes-section">
+                <h2>Daftar Resep Minuman</h2>
+                
+                <div class="search-filter">
+                    <input type="text" id="searchInput" placeholder="Cari resep...">
+                    <select id="categoryFilter">
+                        <option value="">Semua Kategori</option>
+                        <option value="kopi">Kopi</option>
+                        <option value="teh">Teh</option>
+                        <option value="smoothie">Smoothie</option>
+                        <option value="jus">Jus</option>
+                        <option value="cocktail">Cocktail</option>
+                        <option value="mocktail">Mocktail</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="recipe-list" id="recipeList">
+                    <!-- Daftar resep akan ditampilkan di sini -->
+                </div>
+            </section>
+        </div>
+        <footer>
+            <p>Aplikasi Resep Minuman &copy; 2026 |</p>
+        </footer>
+
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script>
+        // 1. ENCAPSULATION: Class untuk merepresentasikan resep minuman
+        class BeverageRecipe {
+            #id; // Properti privat (encapsulation)
+
+            constructor(name, category, difficulty, time, ingredients, instructions) {
+                this.#id = Date.now().toString();
+                this.name = name;
+                this.category = category;
+                this.difficulty = difficulty;
+                this.time = time;
+                this.ingredients = Array.isArray(ingredients) ? ingredients : ingredients.split(',').map(item => item.trim());
+                this.instructions = instructions;
+                this.createdAt = new Date().toISOString();
+            }
+
+            // Getter untuk mendapatkan ID (encapsulation)
+            getId() {
+                return this.#id;
+            }
+
+            // Metode untuk menampilkan informasi resep
+            displayInfo() {
+                return `${this.name} (${this.category}) - Waktu: ${this.time} menit`;
+            }
+
+            // Metode untuk menghitung estimasi biaya berdasarkan jumlah bahan
+            estimateCost() {
+                return this.ingredients.length * 5000; // Estimasi sederhana
+            }
+        }
+
+        // 2. INHERITANCE: Class khusus yang mewarisi dari BeverageRecipe
+        class SpecialRecipe extends BeverageRecipe {
+            constructor(name, category, difficulty, time, ingredients, instructions, specialFeature, origin) {
+                super(name, category, difficulty, time, ingredients, instructions);
+                this.specialFeature = specialFeature;
+                this.origin = origin;
+            }
+
+            // 3. POLYMORPHISM: Override metode displayInfo
+            displayInfo() {
+                return `${this.name} (${this.category}) - Asal: ${this.origin} - Fitur: ${this.specialFeature}`;
+            }
+
+            // Metode tambahan khusus untuk SpecialRecipe
+            getSpecialDetails() {
+                return {
+                    feature: this.specialFeature,
+                    origin: this.origin,
+                    isSpecial: true
+                };
+            }
+        }
+
+        // 4. ABSTRACTION: Class untuk mengelola penyimpanan resep
+        class RecipeRepository {
+            constructor() {
+                this.STORAGE_KEY = 'beverage_recipes';
+                this.loadRecipes();
+            }
+
+            // Memuat resep dari Local Storage
+            loadRecipes() {
+                const recipesJson = localStorage.getItem(this.STORAGE_KEY);
+                this.recipes = recipesJson ? JSON.parse(recipesJson) : [];
+                return this.recipes;
+            }
+
+            // Menyimpan resep ke Local Storage
+            saveRecipes() {
+                localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.recipes));
+            }
+
+            // Menambahkan resep baru
+            addRecipe(recipe) {
+                this.recipes.push(recipe);
+                this.saveRecipes();
+            }
+
+            // Mengupdate resep yang sudah ada
+            updateRecipe(id, updatedRecipe) {
+                const index = this.recipes.findIndex(recipe => recipe.id === id);
+                if (index !== -1) {
+                    this.recipes[index] = { ...this.recipes[index], ...updatedRecipe };
+                    this.saveRecipes();
+                    return true;
+                }
+                return false;
+            }
+
+            // Menghapus resep berdasarkan ID
+            deleteRecipe(id) {
+                const initialLength = this.recipes.length;
+                this.recipes = this.recipes.filter(recipe => recipe.id !== id);
+                if (this.recipes.length < initialLength) {
+                    this.saveRecipes();
+                    return true;
+                }
+                return false;
+            }
+
+            // Mencari resep berdasarkan nama atau bahan
+            searchRecipes(query) {
+                const lowerQuery = query.toLowerCase();
+                return this.recipes.filter(recipe => 
+                    recipe.name.toLowerCase().includes(lowerQuery) ||
+                    recipe.ingredients.some(ingredient => 
+                        ingredient.toLowerCase().includes(lowerQuery)
+                    )
+                );
+            }
+
+            // Filter resep berdasarkan kategori
+            filterByCategory(category) {
+                if (!category) return this.recipes;
+                return this.recipes.filter(recipe => recipe.category === category);
+            }
+
+            // Mendapatkan semua resep
+            getAllRecipes() {
+                return this.recipes;
+            }
+
+            // Mendapatkan resep berdasarkan ID
+            getRecipeById(id) {
+                return this.recipes.find(recipe => recipe.id === id);
+            }
+        }
+
+        // Class untuk mengelola UI aplikasi
+        class RecipeAppUI {
+            constructor() {
+                this.recipeRepo = new RecipeRepository();
+                this.currentEditId = null;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.renderRecipes();
+                this.addSampleRecipesIfNeeded();
+            }
+
+            bindEvents() {
+                // Form submission
+                document.getElementById('recipeForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleFormSubmit();
+                });
+
+                // Clear form
+                document.getElementById('clearBtn').addEventListener('click', () => {
+                    this.clearForm();
+                });
+
+                // Search input
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    this.handleSearch(e.target.value);
+                });
+
+                // Category filter
+                document.getElementById('categoryFilter').addEventListener('change', (e) => {
+                    this.handleFilter(e.target.value);
+                });
+            }
+
+            handleFormSubmit() {
+                const name = document.getElementById('name').value;
+                const category = document.getElementById('category').value;
+                const difficulty = document.getElementById('difficulty').value;
+                const time = parseInt(document.getElementById('time').value);
+                const ingredients = document.getElementById('ingredients').value;
+                const instructions = document.getElementById('instructions').value;
+
+                // Validasi input
+                if (!name || !category || !difficulty || !time || !ingredients || !instructions) {
+                    this.showNotification('Harap lengkapi semua field!', 'error');
+                    return;
+                }
+
+                // Membuat objek resep
+                let recipe;
+                const specialFeature = document.getElementById('specialFeature') ? 
+                    document.getElementById('specialFeature').value : '';
+                const origin = document.getElementById('origin') ? 
+                    document.getElementById('origin').value : '';
+
+                if (specialFeature && origin) {
+                    // Membuat SpecialRecipe jika ada fitur khusus
+                    recipe = new SpecialRecipe(
+                        name, category, difficulty, time, 
+                        ingredients, instructions, specialFeature, origin
+                    );
+                } else {
+                    // Membuat BeverageRecipe biasa
+                    recipe = new BeverageRecipe(
+                        name, category, difficulty, time, 
+                        ingredients, instructions
+                    );
+                }
+
+                // Konversi ke objek biasa untuk disimpan
+                const recipeData = {
+                    id: recipe.getId(),
+                    name: recipe.name,
+                    category: recipe.category,
+                    difficulty: recipe.difficulty,
+                    time: recipe.time,
+                    ingredients: recipe.ingredients,
+                    instructions: recipe.instructions,
+                    createdAt: recipe.createdAt,
+                    type: recipe instanceof SpecialRecipe ? 'special' : 'regular'
+                };
+
+                // Tambahkan properti khusus untuk SpecialRecipe
+                if (recipe instanceof SpecialRecipe) {
+                    recipeData.specialFeature = recipe.specialFeature;
+                    recipeData.origin = recipe.origin;
+                }
+
+                if (this.currentEditId) {
+                    // Update resep yang ada
+                    if (this.recipeRepo.updateRecipe(this.currentEditId, recipeData)) {
+                        this.showNotification('Resep berhasil diperbarui!', 'success');
+                        this.currentEditId = null;
+                    }
+                } else {
+                    // Tambahkan resep baru
+                    this.recipeRepo.addRecipe(recipeData);
+                    this.showNotification('Resep berhasil disimpan!', 'success');
+                }
+
+                // Reset form dan render ulang daftar
+                this.clearForm();
+                this.renderRecipes();
+            }
+
+            clearForm() {
+                document.getElementById('recipeForm').reset();
+                this.currentEditId = null;
+                document.getElementById('submitBtn').textContent = 'Simpan Resep';
+            }
+
+            renderRecipes(recipes = null) {
+                const recipeList = document.getElementById('recipeList');
+                const recipesToRender = recipes || this.recipeRepo.getAllRecipes();
+
+                if (recipesToRender.length === 0) {
+                    recipeList.innerHTML = `
+                        <div class="empty-state">
+                            <p>Belum ada resep minuman.</p>
+                            <p>Mulailah dengan menambahkan resep pertama Anda!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                recipeList.innerHTML = recipesToRender.map(recipe => {
+                    const difficultyText = {
+                        'easy': 'Mudah',
+                        'medium': 'Sedang',
+                        'hard': 'Sulit'
+                    }[recipe.difficulty] || recipe.difficulty;
+
+                    return `
+                        <div class="recipe-card" data-id="${recipe.id}">
+                            <h3>${recipe.name}</h3>
+                            <div>
+                                <span class="category">${this.getCategoryName(recipe.category)}</span>
+                                <span class="difficulty ${recipe.difficulty}">${difficultyText}</span>
+                            </div>
+                            <div class="time">${recipe.time} menit</div>
+                            <p><strong>Bahan-bahan:</strong></p>
+                            <ul class="ingredients">
+                                ${recipe.ingredients.map(ingredient => `<li>${ingredient}</li>`).join('')}
+                            </ul>
+                            <p><strong>Cara Pembuatan:</strong></p>
+                            <p>${recipe.instructions}</p>
+                            ${recipe.type === 'special' ? 
+                                `<p><strong>Fitur Khusus:</strong> ${recipe.specialFeature}</p>
+                                 <p><strong>Asal:</strong> ${recipe.origin}</p>` : ''
+                            }
+                            <div class="recipe-actions">
+                                <button class="edit-btn" onclick="appUI.editRecipe('${recipe.id}')">Edit</button>
+                                <button class="delete-btn" onclick="appUI.deleteRecipe('${recipe.id}')">Hapus</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            editRecipe(id) {
+                const recipe = this.recipeRepo.getRecipeById(id);
+                if (!recipe) return;
+
+                // Isi form dengan data resep
+                document.getElementById('name').value = recipe.name;
+                document.getElementById('category').value = recipe.category;
+                document.getElementById('difficulty').value = recipe.difficulty;
+                document.getElementById('time').value = recipe.time;
+                document.getElementById('ingredients').value = recipe.ingredients.join(', ');
+                document.getElementById('instructions').value = recipe.instructions;
+
+                // Set ID resep yang sedang diedit
+                this.currentEditId = id;
+                document.getElementById('submitBtn').textContent = 'Update Resep';
+
+                // Scroll ke form
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            deleteRecipe(id) {
+                if (confirm('Apakah Anda yakin ingin menghapus resep ini?')) {
+                    if (this.recipeRepo.deleteRecipe(id)) {
+                        this.showNotification('Resep berhasil dihapus!', 'success');
+                        this.renderRecipes();
+                    }
+                }
+            }
+
+            handleSearch(query) {
+                if (query.trim() === '') {
+                    this.renderRecipes();
+                    return;
+                }
+
+                const results = this.recipeRepo.searchRecipes(query);
+                this.renderRecipes(results);
+            }
+
+            handleFilter(category) {
+                const results = this.recipeRepo.filterByCategory(category);
+                this.renderRecipes(results);
+            }
+
+            getCategoryName(categoryKey) {
+                const categories = {
+                    'kopi': 'Kopi',
+                    'teh': 'Teh',
+                    'smoothie': 'Smoothie',
+                    'jus': 'Jus',
+                    'cocktail': 'Cocktail',
+                    'mocktail': 'Mocktail',
+                    'lainnya': 'Lainnya'
+                };
+                return categories[categoryKey] || categoryKey;
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.classList.add('show');
+
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            addSampleRecipesIfNeeded() {
+                if (this.recipeRepo.getAllRecipes().length === 0) {
+                    // Tambahkan beberapa resep contoh
+                    const sampleRecipes = [
+                        new BeverageRecipe(
+                            'Mojito',
+                            'cocktail',
+                            'easy',
+                            10,
+                            ['Daun mint segar', 'Jeruk nipis', 'Gula pasir', 'Air soda', 'Es batu', 'Rum putih'],
+                            '1. Tumbuk daun mint dan jeruk nipis dengan gula. 2. Tambahkan es batu. 3. Tuang rum dan air soda. 4. Aduk rata dan sajikan.'
+                        ),
+                        new SpecialRecipe(
+                            'Matcha Latte',
+                            'teh',
+                            'medium',
+                            8,
+                            ['Bubuk matcha', 'Susu', 'Air panas', 'Gula atau madu'],
+                            '1. Ayak bubuk matcha. 2. Tambahkan sedikit air panas dan aduk hingga larut. 3. Panaskan susu dan kocok hingga berbusa. 4. Tuang susu ke matcha. 5. Tambahkan pemanis sesuai selera.',
+                            'Antioksidan tinggi',
+                            'Jepang'
+                        ),
+                        new BeverageRecipe(
+                            'Smoothie Berry',
+                            'smoothie',
+                            'easy',
+                            5,
+                            ['Strawberry', 'Blueberry', 'Yogurt plain', 'Madu', 'Es batu'],
+                            '1. Campur semua bahan dalam blender. 2. Blender hingga halus. 3. Tuang ke gelas dan sajikan segera.'
+                        )
+                    ];
+
+                    sampleRecipes.forEach(recipe => {
+                        const recipeData = {
+                            id: recipe.getId(),
+                            name: recipe.name,
+                            category: recipe.category,
+                            difficulty: recipe.difficulty,
+                            time: recipe.time,
+                            ingredients: recipe.ingredients,
+                            instructions: recipe.instructions,
+                            createdAt: recipe.createdAt,
+                            type: recipe instanceof SpecialRecipe ? 'special' : 'regular'
+                        };
+
+                        if (recipe instanceof SpecialRecipe) {
+                            recipeData.specialFeature = recipe.specialFeature;
+                            recipeData.origin = recipe.origin;
+                        }
+
+                        this.recipeRepo.addRecipe(recipeData);
+                    });
+
+                    this.showNotification('Resep contoh telah ditambahkan!', 'info');
+                    this.renderRecipes();
+                }
+            }
+        }
+
+        // Inisialisasi aplikasi
+        let appUI;
+        document.addEventListener('DOMContentLoaded', () => {
+            appUI = new RecipeAppUI();
+            // Ekspos objek appUI ke global scope untuk akses dari onclick
+            window.appUI = appUI;
+        });
+    </script>
+</body>
+</html>
